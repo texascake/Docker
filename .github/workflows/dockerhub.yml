@@ -1,9 +1,8 @@
-name: fedora - Docker Build
+name: Docker Build
 
 on:
   push:
   workflow_dispatch:
-    branches: [ main ]
 
 jobs:
 
@@ -35,7 +34,7 @@ jobs:
           context: ./
           file: ./docker_push
           push: true
-          tags: ${{ secrets.DOCKER_HUB_USERNAME }}/build:kernel
+          tags: ${{ secrets.DOCKER_HUB_USERNAME }}/tiramisu:latest
 
       - name: Image digest
         run: echo ${{ steps.docker_build.outputs.digest }}
